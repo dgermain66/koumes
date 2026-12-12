@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koumès · Jwèt komès DGG Solutions</title>
+<meta name="description" content="Yon jwèt simulation gratis: achte an gwo, fikse pri w, vann nan boutik ou. Lajan vityèl sèlman.">
+<style>
+  :root{
+    --navy:#0A1A2F; --navy2:#0F2440; --gold:#D4A017; --gold2:#F2C568;
+    --cream:#F4EFE6; --muted:#9FB0C4; --green:#2E9E6B; --red:#C24A3E;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 90% at 50% 0%, #123055 0%, var(--navy) 55%, #050E1C 100%);
+    color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh; display:flex; justify-content:center;
+  }
+  .app{width:100%;max-width:480px;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;padding-top:6px}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,var(--gold),#B8860B);
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#0A1A2F;font-size:15px}
+  .brand b{font-size:13px;letter-spacing:2px;color:var(--gold2)}
+  .brand span{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+  h1{font-size:30px;line-height:1.1;margin:8px 0 4px;letter-spacing:.5px}
+  h1 em{color:var(--gold2);font-style:normal}
+  .lead{color:#C9D6E6;font-size:14.5px;line-height:1.55;margin:0}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+    border:1px solid rgba(212,160,23,.28);border-radius:16px;padding:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{background:rgba(255,255,255,.05);border-radius:12px;padding:9px 10px;text-align:center}
+  .stat small{display:block;font-size:10px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
+  .stat b{font-size:17px;color:#fff}
+  .stat.gold b{color:var(--gold2)}
+  .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .4s}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .btn{width:100%;padding:15px;border-radius:14px;font-size:16px;font-weight:700;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#08172A;letter-spacing:.3px}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;border:1px solid rgba(244,239,230,.34);color:var(--cream);font-weight:600}
+  .btn.green{background:linear-gradient(180deg,#3FBF85,var(--green));color:#04170E}
+  .prod{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+  .prod:last-child{border-bottom:none}
+  .pico{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.07);
+    display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto}
+  .pmain{flex:1;min-width:0}
+  .pname{font-size:14.5px;font-weight:700;margin-bottom:2px}
+  .pmeta{font-size:11.5px;color:var(--muted)}
+  .ctrls{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .stepper{display:flex;align-items:center;gap:0;background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden}
+  .stepper button{width:30px;height:28px;background:transparent;color:var(--cream);font-size:16px;font-weight:700}
+  .stepper span{min-width:34px;text-align:center;font-size:13px;font-weight:700}
+  .tag{font-size:10px;letter-spacing:.8px;padding:3px 7px;border-radius:20px;background:rgba(212,160,23,.16);color:var(--gold2)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+  th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.6px;text-transform:uppercase}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .big{font-size:44px;font-weight:800;color:#fff;line-height:1;margin:2px 0 6px}
+  .lbl{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
+  .badge{display:inline-block;padding:7px 14px;border-radius:20px;background:rgba(212,160,23,.18);
+    color:var(--gold2);font-weight:800;letter-spacing:1px;font-size:12px}
+  .langs{display:flex;gap:6px;justify-content:flex-end}
+  .langs button{background:rgba(255,255,255,.08);color:var(--muted);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700}
+  .langs button.on{background:var(--gold);color:#0A1A2F}
+  .note{font-size:11px;color:#8FA2B8;line-height:1.5;text-align:center}
+  .hide{display:none!important}
+  .row{display:flex;gap:8px}
+  .flash{animation:pop .35s ease}
+  @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand">
+    <div class="logo">DGG</div>
+    <div>
+      <b>DGG SOLUTIONS</b>
+      <span id="brandSub">JWÈT KOMÈS · SIMULATION</span>
+    </div>
+  </div>
+  <div class="langs" id="langs">
+    <button data-l="ht" class="on">KREYÒL</button>
+    <button data-l="fr">FR</button>
+    <button data-l="en">EN</button>
+  </div>
+
+  <!-- ENTREE -->
+  <section id="s-entree">
+    <h1 id="t1">Kenbe yon <em>boutik</em> pandan 10 jou.</h1>
+    <p class="lead" id="t2">Ou gen 5 000 goud. Achte an gwo, chwazi pri vant ou, epi gade si kliyan yo achte. Lajan an vityèl nèt.</p>
+    <div class="card" style="margin-top:6px">
+      <div class="lbl" id="t3">Règ jwèt la</div>
+      <table>
+        <tr><td id="r1">1. Achte pwodwi an gwo</td></tr>
+        <tr><td id="r2">2. Fikse pri vant ou</td></tr>
+        <tr><td id="r3">3. Louvri boutik la: kliyan yo deside</td></tr>
+        <tr><td id="r4">4. Peye lwaye a chak jou</td></tr>
+        <tr><td id="r5">5. Fè pi gwo kès nan 10 jou</td></tr>
+      </table>
+    </div>
+    <button class="btn" id="b-start">KÒMANSE JWÈT LA</button>
+    <p class="note" id="disclaimer">Jwèt simulation. Lajan an vityèl. Nou pa mande okenn depo, okenn kat, okenn kont.</p>
+  </section>
+
+  <!-- MARCHE -->
+  <section id="s-mache" class="hide">
+    <div class="stats">
+      <div class="stat"><small id="l-jou">Jou</small><b id="v-jou">1/10</b></div>
+      <div class="stat gold"><small id="l-kes">Kès</small><b id="v-kes">5 000 G</b></div>
+      <div class="stat"><small id="l-stok">Stòk</small><b id="v-stok">0</b></div>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+    <div class="card">
+      <div class="lbl" id="l-mache">Mache an gwo · achte jodi a</div>
+      <div id="produits"></div>
+    </div>
+    <div class="row">
+      <div class="stat" style="flex:1"><small id="l-depans">Depans jodi a</small><b id="v-depans">0 G</b></div>
+      <div class="stat" style="flex:1"><small id="l-res">Sa k ap rete</small><b id="v-res">0 G</b></div>
+    </div>
+    <button class="btn green" id="b-play">LOUVRI BOUTIK LA</button>
+    <p class="note" id="hint">Si pri w twò wo, kliyan yo pa achte. Si li twò ba, ou pa fè benefis.</p>
+  </section>
+
+  <!-- RESULTAT -->
+  <section id="s-rezilta" class="hide">
+    <div class="card flash">
+      <div class="lbl" id="l-rj">Rapò jou</div>
+      <h1 id="r-title" style="font-size:22px;margin:6px 0 10px">Jou 1 fini</h1>
+      <table>
+        <thead><tr><th id="th-p">Pwodwi</th><th id="th-q" class="n">Vann</th><th id="th-r" class="n">Lajan</th></tr></thead>
+        <tbody id="r-body"></tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:14px">
+        <span id="r-ca-lbl">Antre lajan</span><b id="r-ca">0 G</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;color:#F0A9A0">
+        <span id="r-cost-lbl">Lwaye + acha</span><b id="r-cost">0 G</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:16px;margin-top:6px;color:var(--gold2)">
+        <span id="r-net-lbl">Benefis jou a</span><b id="r-net">0 G</b>
+      </div>
+    </div>
+    <button class="btn" id="b-next">JOU SWIVAN</button>
+  </section>
+
+  <!-- FIN -->
+  <section id="s-fen" class="hide">
+    <div class="card flash" style="text-align:center">
+      <div class="lbl" id="l-fin">Kès final</div>
+      <div class="big" id="f-kes">0 G</div>
+      <div class="badge" id="f-badge">KOMÈSAN</div>
+      <p class="lead" id="f-msg" style="margin-top:12px"></p>
+    </div>
+    <div class="card">
+      <div class="lbl" id="l-next">Pou fè sa nan lavi reyèl</div>
+      <p class="lead" id="f-pitch" style="margin-top:8px"></p>
+      <button class="btn green" id="b-wa" style="margin-top:12px">EKRI SOU WHATSAPP</button>
+    </div>
+    <button class="btn ghost" id="b-again">JWE ANKÒ</button>
+    <p class="note" id="f-note"></p>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var P = [
+    {id:"savon", ico:"🧼", buy:60,  ref:110, dem:14, nom:{ht:"Savon 100 g", fr:"Savon 100 g", en:"Soap 100 g"}},
+    {id:"det",   ico:"🧴", buy:150, ref:260, dem:9,  nom:{ht:"Detèjan 1 L", fr:"Détergent 1 L", en:"Detergent 1 L"}},
+    {id:"kola",  ico:"🥤", buy:40,  ref:80,  dem:16, nom:{ht:"Kola 1 L", fr:"Cola 1 L", en:"Cola 1 L"}},
+    {id:"bouji", ico:"🕯️", buy:25,  ref:55,  dem:12, nom:{ht:"Bouji", fr:"Bougie", en:"Candle"}},
+    {id:"poud",  ico:"🧺", buy:90,  ref:170, dem:8,  nom:{ht:"Poud savon 1 kg", fr:"Poudre de savon 1 kg", en:"Soap powder 1 kg"}}
+  ];
+
+  var T = {
+    ht:{
+      sub:"JWÈT KOMÈS · SIMULATION", t1a:"Kenbe yon ", t1b:"boutik", t1c:" pandan 10 jou.",
+      t2:"Ou gen 5 000 goud. Achte an gwo, chwazi pri vant ou, epi gade si kliyan yo achte. Lajan an vityèl nèt.",
+      rules:"Règ jwèt la",
+      r1:"1. Achte pwodwi an gwo", r2:"2. Fikse pri vant ou", r3:"3. Louvri boutik la: kliyan yo deside",
+      r4:"4. Peye lwaye a chak jou", r5:"5. Fè pi gwo kès nan 10 jou",
+      start:"KÒMANSE JWÈT LA",
+      dis:"Jwèt simulation. Lajan an vityèl. Nou pa mande okenn depo, okenn kat, okenn kont.",
+      jou:"Jou", kes:"Kès", stok:"Stòk", mache:"Mache an gwo · achte jodi a",
+      achte:"Achte", pri:"Pri vant", depans:"Depans jodi a", res:"Sa k ap rete",
+      play:"LOUVRI BOUTIK LA", hint:"Si pri w twò wo, kliyan yo pa achte. Si li twò ba, ou pa fè benefis.",
+      rj:"Rapò jou", fini:"fini", prod:"Pwodwi", vann:"Vann", lajan:"Lajan",
+      antre:"Antre lajan", koute:"Lwaye + acha", net:"Benefis jou a", next:"JOU SWIVAN",
+      lfin:"Kès final", lnext:"Pou fè sa nan lavi reyèl", wa:"EKRI SOU WHATSAPP", again:"JWE ANKÒ",
+      fnote:"Jwèt DGG Solutions · lajan vityèl · pa gen okenn depo",
+      empty:"Ou pa vann anyen jodi a.", stock0:"Ou pa achte anyen."
+    },
+    fr:{
+      sub:"JEU DE COMMERCE · SIMULATION", t1a:"Tiens une ", t1b:"boutique", t1c:" pendant 10 jours.",
+      t2:"Tu as 5 000 gourdes. Achète en gros, fixe ton prix de vente, et regarde si les clients achètent. L'argent est virtuel.",
+      rules:"Règles du jeu",
+      r1:"1. Achète les produits en gros", r2:"2. Fixe ton prix de vente", r3:"3. Ouvre la boutique : les clients décident",
+      r4:"4. Paie le loyer chaque jour", r5:"5. Fais la plus grosse caisse en 10 jours",
+      start:"COMMENCER LE JEU",
+      dis:"Jeu de simulation. Argent virtuel. Aucun dépôt, aucune carte, aucun compte demandé.",
+      jou:"Jour", kes:"Caisse", stok:"Stock", mache:"Marché de gros · achats du jour",
+      achte:"Achat", pri:"Prix de vente", depans:"Dépenses du jour", res:"Ce qui reste",
+      play:"OUVRIR LA BOUTIQUE", hint:"Trop cher, personne n'achète. Trop bas, tu ne gagnes rien.",
+      rj:"Rapport du jour", fini:"terminé", prod:"Produit", vann:"Vendus", lajan:"Recette",
+      antre:"Recette", koute:"Loyer + achats", net:"Bénéfice du jour", next:"JOUR SUIVANT",
+      lfin:"Caisse finale", lnext:"Pour faire ça dans la vraie vie", wa:"ÉCRIRE SUR WHATSAPP", again:"REJOUER",
+      fnote:"Jeu DGG Solutions · argent virtuel · aucun dépôt",
+      empty:"Tu n'as rien vendu aujourd'hui.", stock0:"Tu n'as rien acheté."
+    },
+    en:{
+      sub:"TRADING GAME · SIMULATION", t1a:"Run a ", t1b:"shop", t1c:" for 10 days.",
+      t2:"You start with 5,000 gourdes. Buy wholesale, set your price, and see if customers buy. The money is virtual.",
+      rules:"How to play",
+      r1:"1. Buy products wholesale", r2:"2. Set your selling price", r3:"3. Open the shop: customers decide",
+      r4:"4. Pay rent every day", r5:"5. End with the biggest cash pile in 10 days",
+      start:"START THE GAME",
+      dis:"Simulation game. Virtual money. No deposit, no card, no account required.",
+      jou:"Day", kes:"Cash", stok:"Stock", mache:"Wholesale market · today's buying",
+      achte:"Buy", pri:"Selling price", depans:"Today's costs", res:"Cash left",
+      play:"OPEN THE SHOP", hint:"Too expensive and nobody buys. Too cheap and you earn nothing.",
+      rj:"Day report", fini:"done", prod:"Product", vann:"Sold", lajan:"Revenue",
+      antre:"Revenue", koute:"Rent + purchases", net:"Profit today", next:"NEXT DAY",
+      lfin:"Final cash", lnext:"To do this for real", wa:"MESSAGE ON WHATSAPP", again:"PLAY AGAIN",
+      fnote:"DGG Solutions game · virtual money · no deposit",
+      empty:"You sold nothing today.", stock0:"You bought nothing."
+    }
+  };
+
+  var L = "ht";
+  var S = null;
+  var RENT = 200, DAYS = 10, CAP = 40, START = 5000, WA = "50935519867";
+
+  function t(k){ return T[L][k] || k; }
+  function money(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") + " G"; }
+  function $(id){ return document.getElementById(id); }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+  function newGame(){
+    S = {jour:1, lajan:START, stock:{}, prix:{}, achatJour:0};
+    P.forEach(function(p){ S.stock[p.id]=0; S.prix[p.id]=Math.round(p.ref); });
+  }
+
+  function applyLang(){
+    $("brandSub").textContent = t("sub");
+    $("t1").innerHTML = t("t1a") + "<em>" + t("t1b") + "</em>" + t("t1c");
+    $("t2").textContent = t("t2");
+    $("t3").textContent = t("rules");
+    ["r1","r2","r3","r4","r5"].forEach(function(k){ $(k).textContent = t(k); });
+    $("b-start").textContent = t("start");
+    $("disclaimer").textContent = t("dis");
+    $("l-jou").textContent = t("jou");
+    $("l-kes").textContent = t("kes");
+    $("l-stok").textContent = t("stok");
+    $("l-mache").textContent = t("mache");
+    $("l-depans").textContent = t("depans");
+    $("l-res").textContent = t("res");
+    $("b-play").textContent = t("play");
+    $("hint").textContent = t("hint");
+    $("l-rj").textContent = t("rj");
+    $("th-p").textContent = t("prod");
+    $("th-q").textContent = t("vann");
+    $("th-r").textContent = t("lajan");
+    $("r-ca-lbl").textContent = t("antre");
+    $("r-cost-lbl").textContent = t("koute");
+    $("r-net-lbl").textContent = t("net");
+    $("b-next").textContent = t("next");
+    $("l-fin").textContent = t("lfin");
+    $("l-next").textContent = t("lnext");
+    $("b-wa").textContent = t("wa");
+    $("b-again").textContent = t("again");
+    $("f-note").textContent = t("fnote");
+    if(S && !$("s-mache").classList.contains("hide")) renderMarche();
+  }
+
+  function show(id){
+    ["s-entree","s-mache","s-rezilta","s-fen"].forEach(function(x){
+      $(x).classList.toggle("hide", x!==id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  function stockTotal(){
+    var n=0; P.forEach(function(p){ n += S.stock[p.id]; }); return n;
+  }
+  function stockValue(){
+    var v=0; P.forEach(function(p){ v += S.stock[p.id]*p.buy; }); return v;
+  }
+  function spentToday(){
+    var v=0; P.forEach(function(p){ v += S.stock[p.id]*p.buy; }); return v;
+  }
+
+  function renderMarche(){
+    $("v-jou").textContent = S.jour + "/" + DAYS;
+    $("v-kes").textContent = money(S.lajan);
+    $("v-stok").textContent = stockTotal();
+    $("progress").style.width = ((S.jour-1)/DAYS*100) + "%";
+    var h = "";
+    P.forEach(function(p){
+      var q = S.stock[p.id], pr = S.prix[p.id];
+      h += '<div class="prod">'
+        + '<div class="pico">'+p.ico+'</div>'
+        + '<div class="pmain">'
+        +   '<div class="pname">'+p.nom[L]+'</div>'
+        +   '<div class="pmeta">'+t("achte")+' '+p.buy+' G · '+t("pri")+' max '+p.ref*2+' G</div>'
+        +   '<div class="ctrls">'
+        +     '<div class="stepper"><button data-buy="-1" data-id="'+p.id+'">−</button><span>'+q+'</span><button data-buy="1" data-id="'+p.id+'">+</button></div>'
+        +     '<span class="tag" style="align-self:center">'+t("pri")+'</span>'
+        +     '<div class="stepper"><button data-pri="-5" data-id="'+p.id+'">−</button><span>'+pr+' G</span><button data-pri="5" data-id="'+p.id+'">+</button></div>'
+        +   '</div>'
+        + '</div></div>';
+    });
+    $("produits").innerHTML = h;
+    var dep = spentToday();
+    $("v-depans").textContent = money(dep + RENT);
+    $("v-res").textContent = money(S.lajan - dep);
+    $("b-play").disabled = (stockTotal()===0);
+    $("b-play").style.opacity = stockTotal()===0 ? .5 : 1;
+  }
+
+  function buy(id, d){
+    var p = null; P.forEach(function(x){ if(x.id===id) p=x; });
+    if(!p) return;
+    var q = S.stock[id];
+    if(d>0){
+      if(q>=CAP) return;
+      if(S.lajan - spentToday() < p.buy) return;
+      S.stock[id] = q+1;
+    } else {
+      if(q<=0) return;
+      S.stock[id] = q-1;
+    }
+    renderMarche();
+  }
+
+  function setPrice(id, d){
+    P.forEach(function(p){
+      if(p.id!==id) return;
+      var min = p.buy + 5, max = p.ref*2;
+      S.prix[id] = clamp(S.prix[id]+d, min, max);
+    });
+    renderMarche();
+  }
+
+  function playDay(){
+    var dep = spentToday() + RENT;
+    if(S.lajan < dep) return;
+    var rows = "", ca = 0;
+    P.forEach(function(p){
+      var q = S.stock[p.id];
+      if(q<=0) return;
+      var ratio = S.prix[p.id]/p.ref;
+      var f = clamp(2 - ratio, 0, 1.7);
+      var lucky = 0.7 + Math.random()*0.6;
+      var sold = Math.round(p.dem * f * lucky);
+      sold = Math.min(sold, q);
+      if(S.jour===DAYS) sold = Math.min(sold, Math.ceil(q*0.85));
+      S.stock[p.id] = q - sold;
+      var rec = sold * S.prix[p.id];
+      ca += rec;
+      if(sold>0){
+        rows += "<tr><td>"+p.ico+" "+p.nom[L]+"</td><td class='n'>"+sold+"</td><td class='n'>"+money(rec)+"</td></tr>";
+      }
+    });
+    S.lajan = S.lajan - dep + ca;
+    var net = ca - dep;
+    if(!rows) rows = "<tr><td colspan='3' style='color:#9FB0C4'>"+t("empty")+"</td></tr>";
+    $("r-body").innerHTML = rows;
+    $("r-title").textContent = t("jou")+" "+S.jour+" "+t("fini");
+    $("r-ca").textContent = money(ca);
+    $("r-cost").textContent = money(dep);
+    $("r-net").textContent = money(net);
+    $("r-net").style.color = net>=0 ? "var(--gold2)" : "#F0A9A0";
+    show("s-rezilta");
+    $("b-next").textContent = (S.jour>=DAYS) ? t("lfin") : t("next");
+  }
+
+  function nextDay(){
+    if(S.jour>=DAYS){ endGame(); return; }
+    S.jour++;
+    show("s-mache");
+    renderMarche();
+  }
+
+  function endGame(){
+    var total = S.lajan + stockValue();
+    var profit = total - START;
+    $("f-kes").textContent = money(total);
+    var b, m;
+    if(profit>=6000){ b="WA KOMÈS"; m = L==="ht" ? "Ou gen men pou fè biznis. Kounye a, se konesans ki manke ou: resèt, mezi, kalkil pri." : L==="fr" ? "Tu as la main pour le commerce. Il te manque maintenant le savoir : recettes, mesures, calcul des prix." : "You have a knack for trade. What you need now is know-how: recipes, measures, pricing."; }
+    else if(profit>=2500){ b="BIZNISMEN"; m = L==="ht" ? "Bon refleks. Pou ale pi lwen, ou bezwen bon jan resèt ak bon jan kalkil." : L==="fr" ? "Bon réflexe. Pour aller plus loin, il te faut de vraies recettes et un vrai calcul." : "Good instinct. To go further you need real recipes and real costing."; }
+    else if(profit>=0){ b="KOMÈSAN"; m = L==="ht" ? "Ou fè benefis, men marge a kout. Se la konesans sou pri revni." : L==="fr" ? "Tu fais du bénéfice, mais ta marge est courte. C'est là que le savoir fait la différence." : "You made a profit, but the margin is thin. That is where know-how matters."; }
+    else { b="APRANTI"; m = L==="ht" ? "Ou pèdi lajan. Se nòmal: san kalkil pri, yon boutik pa kenbe." : L==="fr" ? "Tu as perdu de l'argent. C'est normal : sans calcul de prix, une boutique ne tient pas." : "You lost money. That is normal: without pricing, a shop does not last."; }
+    $("f-badge").textContent = b;
+    $("f-msg").textContent = m;
+    var pitch = L==="ht"
+      ? "Koleksyon « Aprann Prepare 85 Pwodwi »: 3 volim, 255 resèt pou fè savon, detèjan, dezenfektan ak netwayaj. Chak fich gen mezi an gram, an ons ak an tas, etap pa etap, ak fòmil pou kalkile pri vant ou. Spesyal Nwèl: 750 goud jiska 31 desanm a minwi (apre sa 1000 goud)."
+      : L==="fr"
+      ? "Collection « Apprenez à préparer 85 produits » : 3 volumes, 255 recettes pour savon, détergent, désinfectant et nettoyage. Chaque fiche donne les mesures en grammes, onces et tasses, les étapes, et la formule de calcul du prix de vente. Spécial Noël : 750 gourdes jusqu'au 31 décembre à minuit (ensuite 1 000 gourdes)."
+      : "The 'Learn to Make 85 Products' collection: 3 volumes, 255 recipes for soap, detergent, disinfectant and cleaning. Each sheet gives measures in grams, ounces and cups, the steps, and the pricing formula. Christmas special: 750 gourdes until 31 December midnight (then 1,000 gourdes).";
+    $("f-pitch").textContent = pitch;
+    var msg = L==="ht" ? "Bonjou DGG, mwen jwe jwèt Koumès la, mwen fè " + money(total) + ". Mwen vle konesans pou fè l pou vrè."
+            : L==="fr" ? "Bonjour DGG, j'ai joué au jeu Koumès, j'ai fini avec " + money(total) + ". Je veux le savoir-faire pour le faire pour de vrai."
+            : "Hello DGG, I played the Koumès game and finished with " + money(total) + ". I want the know-how to do it for real.";
+    $("b-wa").onclick = function(){
+      window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg), "_blank");
+    };
+    show("s-fen");
+  }
+
+  document.addEventListener("click", function(e){
+    var el = e.target.closest ? e.target.closest("button") : null;
+    if(!el) return;
+    if(el.dataset.buy) buy(el.dataset.id, parseInt(el.dataset.buy,10));
+    else if(el.dataset.pri) setPrice(el.dataset.id, parseInt(el.dataset.pri,10));
+    else if(el.id==="b-start"){ newGame(); show("s-mache"); renderMarche(); }
+    else if(el.id==="b-play") playDay();
+    else if(el.id==="b-next") nextDay();
+    else if(el.id==="b-again"){ newGame(); show("s-entree"); }
+    else if(el.dataset.l){
+      L = el.dataset.l;
+      Array.prototype.forEach.call($("langs").children, function(b){ b.classList.toggle("on", b.dataset.l===L); });
+      applyLang();
+    }
+  });
+
+  newGame();
+  applyLang();
+})();
+</script>
+</body>
+</html>
